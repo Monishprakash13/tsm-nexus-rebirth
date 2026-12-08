@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rebirth Admin · TSM Nexus</title>
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/admin/admin.css">
+<script type="module" src="/admin/admin.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <div class="brand"><img src="/assets/img/favicon.svg" alt="" width="28" height="28"><span>Rebirth <b>Admin</b></span></div>
+    <div class="bar-r">
+      <span class="mono" id="who">Signed out</span>
+      <button class="ghost" id="logout" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <section class="login" id="login">
+    <form id="loginForm">
+      <h1>Campaign dashboard</h1>
+
+      <label for="token" class="mono">Admin token</label>
+      <input id="token" type="password" autocomplete="current-password" required>
+      <button type="submit">Open dashboard</button>
+      <p class="err" id="loginErr" role="alert"></p>
+    </form>
+  </section>
+
+  <main id="dash" hidden>
+    <section class="kpis" id="kpis"></section>
+
+    <section class="row2">
+      <div class="card">
+        <div class="card-h"><h2>Pipeline</h2><span class="mono">Applications by status</span></div>
+        <div class="funnel" id="funnel"></div>
+      </div>
+      <div class="card">
+        <div class="card-h"><h2>Cohorts</h2><span class="mono">Paid seats</span></div>
+        <div class="cohorts" id="cohorts"></div>
+        <div class="card-h" style="margin-top:22px"><h2>Sources</h2><span class="mono">utm_source</span></div>
+        <div class="sources" id="sources"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-h">
+        <h2>Applications</h2>
+        <div class="filters">
+          <input id="q" type="search" placeholder="Search name, email, company, site">
+          <select id="fStatus"><option value="">All statuses</option></select>
+          <select id="fMarket"><option value="">All markets</option><option>India</option><option>International</option></select>
+          <select id="fCohort"><option value="">All cohorts</option><option>A</option><option>B</option><option>C</option></select>
+          <button class="ghost" id="exportCsv">Export CSV</button>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>#</th><th>Received</th><th>Business</th><th>Referral</th><th>Contact</th><th>Market</th><th>Status</th><th>Cohort</th><th>Notes</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <p class="empty" id="empty" hidden>No applications match these filters yet.</p>
+    </section>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+</body>
+</html>

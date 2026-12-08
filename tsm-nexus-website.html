@@ -1,0 +1,706 @@
+<title>TSM Nexus</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="TSM Nexus: Website Revenue Intelligence. We diagnose how your website performs as a commercial system, prioritise what matters and implement the fixes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@400;500;600&display=swap">
+<style>
+/* Layout: brand-black company site. Thesis hero beside a "commercial system" diagram; the method is shown as instruments
+   (13-layer strata, evidence labels, 0–5 scale, priority matrix, revenue model) rather than marketing cards. */
+:root{
+  color-scheme: dark;
+  --ink:#020308; --panel:#0A0C17; --panel-2:#11142A; --line:#1E2340;
+  --fg:#F3F5FC; --muted:#98A0C2;
+  --cyan:#12D2FF; --sky:#4E9BF0; --violet:#5533FF; --orchid:#B93BE0;
+  --good:#3BE0A4; --warn:#FFB547; --crit:#FF5C7A;
+  --grad-word: linear-gradient(90deg,var(--sky),#8A6BE8 55%,var(--orchid));
+  --grad-mark: linear-gradient(160deg,var(--cyan),#6B85EE);
+  --f-display:"Rubik","Arial Rounded MT Bold","Helvetica Neue",Arial,sans-serif;
+  --f-body:"Barlow","Helvetica Neue",Arial,sans-serif;
+  --f-label:"Barlow Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+body{background:var(--ink);color:var(--fg);font:17px/1.6 var(--f-body);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0;line-height:1.08;letter-spacing:-.01em}
+h2{font-size:clamp(1.9rem,4vw,3rem);font-weight:800}
+h3{font-size:1.18rem;font-weight:700;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.label{font-family:var(--f-label);font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:.86rem;color:var(--cyan)}
+.lede{color:var(--muted);font-size:1.12rem;max-width:62ch}
+.grad{background:var(--grad-word);-webkit-background-clip:text;background-clip:text;color:transparent}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:6px}
+
+/* announcement */
+.announce{background:linear-gradient(90deg,rgba(78,155,240,.16),rgba(185,59,224,.16));border-bottom:1px solid var(--line);font-size:.92rem}
+.announce .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;justify-content:center;align-items:center;padding-block:9px;text-align:center}
+.announce a{font-weight:600;text-decoration:none;color:#fff;border-bottom:1px solid rgba(255,255,255,.4)}
+
+/* nav */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:30;background:rgba(2,3,8,.84);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:12px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand svg{width:38px;height:38px;flex:none}
+.word{display:flex;flex-direction:column;line-height:.9}
+.word b{font-family:var(--f-display);font-weight:800;font-size:.78rem;color:#fff;letter-spacing:.02em}
+.word strong{font-family:var(--f-display);font-weight:800;font-size:1.35rem;letter-spacing:.01em}
+.word i{font-style:normal;font-family:var(--f-label);font-size:.6rem;letter-spacing:.12em;color:#fff;margin-top:3px}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:28px}
+nav a{text-decoration:none;font-family:var(--f-label);font-size:1.02rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);transition:color .15s}
+nav a:hover{color:var(--fg)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;color:var(--fg);padding:8px 10px;cursor:pointer}
+.menu-btn svg{width:20px;height:20px;display:block}
+
+.btn{display:inline-flex;align-items:center;gap:10px;font-family:var(--f-display);font-weight:700;font-size:1rem;text-decoration:none;border:0;cursor:pointer;border-radius:999px;padding:14px 24px;color:#fff;background:var(--grad-word);box-shadow:0 8px 30px -8px rgba(138,107,232,.65);transition:transform .15s, box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 12px 36px -8px rgba(185,59,224,.7)}
+.btn.sm{padding:10px 18px;font-size:.92rem}
+.btn.ghost{background:transparent;border:1px solid var(--line);box-shadow:none;color:var(--fg)}
+.btn.ghost:hover{border-color:var(--sky)}
+.btn svg{width:18px;height:18px}
+
+@media (max-width:900px){
+  nav{position:absolute;left:0;right:0;top:100%;background:var(--ink);border-bottom:1px solid var(--line);display:none}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:0;padding:8px max(20px,env(safe-area-inset-right,0px)) 16px max(20px,env(safe-area-inset-left,0px))}
+  nav li a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  .menu-btn{display:block}
+  .bar .cta-top{display:none}
+}
+
+/* hero */
+.hero{position:relative;overflow:hidden;padding-block:80px 90px}
+.hero::before{content:"";position:absolute;right:-12%;top:-30%;width:760px;height:760px;background:radial-gradient(closest-side,rgba(85,51,255,.26),transparent 70%);pointer-events:none}
+.hero::after{content:"";position:absolute;left:-220px;bottom:-280px;width:640px;height:640px;background:radial-gradient(closest-side,rgba(18,210,255,.13),transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
+.hero-copy{display:flex;flex-direction:column;gap:26px;min-width:0}
+.hero h1{font-size:clamp(2.7rem,6.4vw,5.2rem);font-weight:800;line-height:.98}
+.hero h1 span{display:block}
+.hero h1 .g{background:var(--grad-word);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+
+/* system diagram */
+.system{position:relative;aspect-ratio:1;max-width:520px;width:100%;justify-self:center}
+.system svg{width:100%;height:100%;display:block;overflow:visible}
+.system .node rect{fill:var(--panel-2);stroke:var(--line)}
+.system .node text{fill:var(--fg);font-family:var(--f-label);font-size:15px;letter-spacing:.06em;text-transform:uppercase}
+.system .node .q{fill:var(--muted);font-family:var(--f-body);font-size:12px;letter-spacing:0;text-transform:none}
+.system .spoke{stroke:url(#gLine);stroke-width:1.4;stroke-dasharray:3 5;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-16}}
+.system .core-t{fill:var(--fg);font-family:var(--f-display);font-weight:800;font-size:20px}
+.system .core-s{fill:var(--muted);font-family:var(--f-label);font-size:12px;letter-spacing:.14em;text-transform:uppercase}
+
+section{padding-block:96px}
+.rule{border-top:1px solid var(--line)}
+.sec-head{display:flex;flex-direction:column;gap:14px;margin-bottom:44px;max-width:780px}
+
+/* problem */
+.split{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.split .copy{display:flex;flex-direction:column;gap:18px}
+.split .copy p{color:var(--muted)}
+.split .copy .pull{font-family:var(--f-display);font-weight:500;color:var(--fg);font-size:1.3rem;line-height:1.35}
+.frag{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.frag div{border:1px dashed var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.frag b{font-family:var(--f-label);letter-spacing:.1em;text-transform:uppercase;font-size:.9rem}
+.frag span{color:var(--muted);font-size:.88rem}
+.frag .one{grid-column:1/-1;border:1px solid transparent;background:linear-gradient(var(--panel),var(--panel)) padding-box,var(--grad-word) border-box;text-align:center;align-items:center}
+.frag .one b{color:#fff}
+
+/* is / is not */
+.isnot{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.isnot > div{padding:28px;display:flex;flex-direction:column;gap:14px}
+.isnot > div + div{border-left:1px solid var(--line)}
+.isnot h3{font-family:var(--f-label);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:.95rem}
+.isnot .yes h3{color:var(--good)} .isnot .no h3{color:var(--crit)}
+.isnot ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.isnot li{display:grid;grid-template-columns:20px 1fr;gap:10px}
+.isnot .yes li::before{content:"✓";color:var(--good);font-weight:700}
+.isnot .no li::before{content:"✕";color:var(--crit);font-weight:700}
+.isnot .no li{color:var(--muted)}
+.def{margin-top:28px;padding:26px 28px;border-radius:var(--r);background:var(--panel);font-size:1.1rem;line-height:1.55;max-width:none}
+.def b{font-family:var(--f-label);letter-spacing:.14em;text-transform:uppercase;font-size:.84rem;color:var(--cyan);display:block;margin-bottom:8px;font-weight:500}
+
+/* strata */
+.strata{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px}
+.strata li{display:grid;grid-template-columns:6px 44px 1fr;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.strata .bar-c{width:6px;align-self:stretch;border-radius:3px;background:hsl(var(--h) 90% 62%)}
+.strata .n{font-family:var(--f-label);font-weight:600;font-size:1.1rem;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:1px}
+.strata h3{font-size:1.04rem;margin-bottom:3px}
+.strata p{color:var(--muted);font-size:.92rem}
+.strata li > div{min-width:0}
+.counts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.counts div{flex:1 1 180px;border:1px solid var(--line);border-radius:var(--r);padding:20px 22px;display:flex;align-items:baseline;gap:12px}
+.counts b{font-family:var(--f-display);font-weight:800;font-size:2.4rem;line-height:1;background:var(--grad-mark);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:tabular-nums}
+.counts span{color:var(--muted);font-size:.95rem}
+
+/* evidence + scale */
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.inst{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;display:flex;flex-direction:column;gap:18px;min-width:0}
+.inst > p{color:var(--muted);font-size:.96rem}
+.conf{display:flex;flex-direction:column;gap:10px}
+.conf div{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.025)}
+.pill{font-family:var(--f-label);font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;text-align:center;white-space:nowrap}
+.pill.o{color:var(--good);background:rgba(59,224,164,.12)}
+.pill.d{color:var(--cyan);background:rgba(18,210,255,.12)}
+.pill.r{color:#B9A8FF;background:rgba(85,51,255,.18)}
+.pill.h{color:var(--warn);background:rgba(255,181,71,.12)}
+.conf span:last-child{font-size:.92rem;color:var(--muted)}
+.scale{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.scale div{display:flex;flex-direction:column;gap:8px}
+.scale .blk{height:56px;border-radius:10px;display:grid;place-items:center;font-family:var(--f-display);font-weight:800;font-size:1.5rem;color:#fff}
+.scale small{font-size:.8rem;color:var(--muted);line-height:1.3}
+.scale div:nth-child(1) .blk{background:#5A1730}
+.scale div:nth-child(2) .blk{background:#7A2A3A}
+.scale div:nth-child(3) .blk{background:#6E5320}
+.scale div:nth-child(4) .blk{background:#2A3E78}
+.scale div:nth-child(5) .blk{background:#2563B8}
+.scale div:nth-child(6) .blk{background:linear-gradient(160deg,#12D2FF,#6B85EE)}
+.inst .note{font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+
+/* priority matrix */
+.matrix-wrap{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}
+.matrix{position:relative;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:8px;aspect-ratio:1.15;max-width:100%;padding:0 0 30px 30px}
+.matrix .q{border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:6px;border:1px solid var(--line);background:var(--panel)}
+.matrix .q b{font-family:var(--f-display);font-size:1.1rem}
+.matrix .q span{font-size:.88rem;color:var(--muted)}
+.matrix .q.win{border-color:transparent;background:linear-gradient(var(--panel-2),var(--panel-2)) padding-box,var(--grad-mark) border-box}
+.matrix .q.win b{color:var(--cyan)}
+.matrix .q.defer{opacity:.7}
+.ax{position:absolute;font-family:var(--f-label);font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.ax.x{left:30px;right:0;bottom:0;display:flex;justify-content:space-between}
+.ax.y{left:0;top:0;bottom:30px;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;justify-content:space-between}
+.pr-dims{display:flex;flex-direction:column;gap:12px}
+.pr-dims div{display:grid;grid-template-columns:120px 1fr;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.pr-dims b{font-family:var(--f-label);letter-spacing:.1em;text-transform:uppercase;font-weight:600}
+.pr-dims span{color:var(--muted);font-size:.95rem}
+
+/* services */
+.svc{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.svc article{border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:12px}
+.svc .step{font-family:var(--f-label);letter-spacing:.14em;text-transform:uppercase;font-size:.82rem;color:var(--muted)}
+.svc p{color:var(--muted);font-size:.95rem}
+.svc ul{margin:auto 0 0;padding:14px 0 0;border-top:1px solid var(--line);list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.9rem}
+.svc li::before{content:"— ";color:var(--sky)}
+.tagline-big{margin-top:36px;font-family:var(--f-display);font-weight:800;font-size:clamp(1.5rem,3.4vw,2.4rem);display:flex;flex-wrap:wrap;gap:8px 22px}
+.tagline-big span:nth-child(1){color:var(--cyan)} .tagline-big span:nth-child(2){color:#8A8CF0} .tagline-big span:nth-child(3){color:#C26BEA}
+
+/* calculator */
+.calc{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:20px;overflow:hidden}
+.calc .in{padding:30px;display:flex;flex-direction:column;gap:20px;background:var(--panel)}
+.calc .out{padding:30px;display:flex;flex-direction:column;gap:18px;justify-content:center;background:linear-gradient(180deg,var(--panel-2),var(--ink))}
+.fld{display:flex;flex-direction:column;gap:8px}
+.fld label{display:flex;justify-content:space-between;font-family:var(--f-label);letter-spacing:.1em;text-transform:uppercase;font-size:.86rem;color:var(--muted)}
+.fld label output{color:var(--fg);font-variant-numeric:tabular-nums;font-weight:600;letter-spacing:.04em}
+input[type=range]{width:100%;accent-color:var(--sky)}
+.cur{display:flex;gap:8px}
+.cur button{flex:1;font:inherit;font-family:var(--f-label);letter-spacing:.1em;text-transform:uppercase;background:transparent;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:9px;cursor:pointer}
+.cur button[aria-pressed=true]{color:var(--fg);border-color:var(--sky);background:rgba(78,155,240,.1)}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.row span{color:var(--muted);font-size:.95rem}
+.row b{font-family:var(--f-display);font-weight:700;font-size:1.5rem;font-variant-numeric:tabular-nums}
+.row.big b{font-size:clamp(2rem,4vw,2.8rem);font-weight:800;background:var(--grad-word);-webkit-background-clip:text;background-clip:text;color:transparent}
+.row.big{border-bottom:0}
+.calc .fine{font-size:.84rem;color:var(--muted)}
+
+/* programme feature */
+.feature{position:relative;overflow:hidden;border-radius:24px;padding:48px;background:linear-gradient(var(--panel-2),var(--panel)) padding-box,var(--grad-word) border-box;border:1px solid transparent;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.feature::after{content:"";position:absolute;right:-120px;top:-120px;width:420px;height:420px;background:radial-gradient(closest-side,rgba(185,59,224,.25),transparent 70%);pointer-events:none}
+.feature .copy{display:flex;flex-direction:column;gap:18px;position:relative;z-index:1}
+.feature .copy p{color:var(--muted)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:relative;z-index:1}
+.facts div{border:1px solid var(--line);border-radius:12px;padding:16px;background:rgba(2,3,8,.5)}
+.facts b{display:block;font-family:var(--f-display);font-weight:800;font-size:1.6rem;font-variant-numeric:tabular-nums}
+.facts span{font-size:.86rem;color:var(--muted)}
+
+/* insights */
+.ins{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ins article{border:1px solid var(--line);border-radius:var(--r);padding:26px;display:flex;flex-direction:column;gap:12px}
+.ins .k{font-family:var(--f-label);letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--muted)}
+.ins p{color:var(--muted);font-size:.95rem}
+.ins a{margin-top:auto;font-family:var(--f-label);letter-spacing:.1em;text-transform:uppercase;font-size:.9rem;text-decoration:none;color:var(--cyan)}
+.ins .lead{grid-row:span 2;background:var(--panel);justify-content:flex-end;min-height:340px;position:relative;overflow:hidden}
+.ins .lead svg{position:absolute;right:-40px;top:-30px;width:260px;height:260px;opacity:.35}
+.ins .lead h3{font-size:1.6rem;position:relative}
+.ins .lead p,.ins .lead .k,.ins .lead a{position:relative}
+
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.contact .copy{display:flex;flex-direction:column;gap:20px}
+.contact .copy ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;color:var(--muted)}
+.contact .copy li{display:grid;grid-template-columns:22px 1fr;gap:10px}
+.contact .copy li::before{content:"";width:8px;height:8px;margin-top:9px;border-radius:2px;background:var(--grad-mark);transform:rotate(45deg)}
+form{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:28px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.f{display:flex;flex-direction:column;gap:6px;min-width:0}
+.f.full{grid-column:1/-1}
+.f label{font-family:var(--f-label);letter-spacing:.1em;text-transform:uppercase;font-size:.82rem;color:var(--muted)}
+input:not([type=range]),select,textarea{font:inherit;font-size:1rem;color:var(--fg);background:var(--ink);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+input:not([type=range]):focus,select:focus,textarea:focus{outline:none;border-color:var(--sky);box-shadow:0 0 0 3px rgba(78,155,240,.2)}
+textarea{min-height:100px;resize:vertical}
+form .btn{grid-column:1/-1;justify-content:center}
+.done{grid-column:1/-1;display:flex;flex-direction:column;gap:10px}
+.done p{color:var(--muted)}
+
+footer{border-top:1px solid var(--line);padding-block:48px 36px}
+footer .top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+footer h4{margin:0 0 12px;font-family:var(--f-label);font-weight:500;letter-spacing:.14em;text-transform:uppercase;font-size:.84rem;color:var(--muted)}
+footer ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;font-size:.95rem}
+footer ul a{text-decoration:none;color:var(--fg)}
+footer ul a:hover{color:var(--cyan)}
+footer .about{color:var(--muted);font-size:.92rem;margin-top:16px;max-width:36ch}
+footer .bottom{margin-top:40px;padding-top:20px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--muted);font-size:.86rem}
+.tagline{font-family:var(--f-label);letter-spacing:.16em;text-transform:uppercase}
+
+@media (max-width:980px){
+  .hero .wrap,.split,.matrix-wrap,.feature,.contact .wrap,.calc{grid-template-columns:1fr}
+  .twin{grid-template-columns:1fr}
+  .svc{grid-template-columns:1fr 1fr}
+  .ins{grid-template-columns:1fr 1fr}
+  .ins .lead{grid-column:1/-1;grid-row:auto;min-height:260px}
+  footer .top{grid-template-columns:1fr 1fr}
+  .feature{padding:32px}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  section{padding-block:68px}
+  .hero{padding-block:48px 64px}
+  .strata,.svc,.ins,.isnot,form,.facts{grid-template-columns:1fr}
+  .isnot > div + div{border-left:0;border-top:1px solid var(--line)}
+  .frag{grid-template-columns:1fr 1fr}
+  .conf div{grid-template-columns:1fr;gap:6px}
+  .conf .pill{justify-self:start}
+  .scale{grid-template-columns:repeat(3,1fr);row-gap:14px}
+  .pr-dims div{grid-template-columns:1fr;gap:2px}
+  .matrix{aspect-ratio:auto;padding:0 0 30px 26px}
+  .matrix .q{padding:14px}
+  footer .top{grid-template-columns:1fr}
+  .word i{display:none}
+  .inst,.calc .in,.calc .out{padding:20px}
+  form{padding:20px}
+  .feature{padding:24px}
+}
+</style>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gBar" x1="0.8" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#0FD4FF"/><stop offset="0.6" stop-color="#3FA8F2"/><stop offset="1" stop-color="#6B85EE"/></linearGradient>
+    <linearGradient id="gRib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5533FF"/><stop offset="0.5" stop-color="#3A4FA0"/><stop offset="1" stop-color="#5533FF"/></linearGradient>
+    <linearGradient id="gLine" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12D2FF"/><stop offset="1" stop-color="#B93BE0"/></linearGradient>
+    <symbol id="mark" viewBox="380 370 1130 960">
+      <polygon fill="url(#gRib)" points="691,392 862,880 815,1302 644,818"/>
+      <polygon fill="url(#gRib)" points="1087,650 1280,1005 1247,1300 1056,943"/>
+      <path fill="url(#gBar)" d="M473,568C485,460 580,380 691,392L600,1218C594,1270 550,1310 500,1305C440,1300 398,1250 404,1195Z"/>
+      <path fill="url(#gBar)" d="M868,825C880,720 975,640 1087,650L1036,1130C1022,1240 930,1310 815,1302Z"/>
+      <path fill="url(#gBar)" d="M1287,943C1294,885 1345,850 1400,858C1455,864 1492,915 1486,965L1468,1125C1458,1225 1370,1310 1247,1300Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="announce"><div class="wrap">
+  <span>2027 Website Rebirth Programme · 30 businesses · applications close 29 November</span>
+  <a href="https://claude.ai/artifact/5WoE7oEuKpE8gKVfs3wgmc" target="_blank" rel="noopener">See the programme →</a>
+</div></div>
+
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="TSM Nexus home">
+      <svg><use href="#mark"/></svg>
+      <span class="word"><b>TSM</b><strong class="grad">NEXUS</strong><i>Innovate . Optimize . Scale</i></span>
+    </a>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li><a href="#approach">Approach</a></li>
+        <li><a href="#method">Method</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#model">Revenue model</a></li>
+        <li><a href="#insights">Insights</a></li>
+      </ul>
+    </nav>
+    <div style="display:flex;gap:10px;align-items:center">
+      <a class="btn sm cta-top" href="#contact">Book a diagnostic</a>
+      <button class="menu-btn" id="menuBtn" aria-controls="nav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-copy">
+      <div class="label">Website Revenue Intelligence</div>
+      <h1><span>Find the leaks.</span><span>Fix what matters.</span><span class="g">Measure the impact.</span></h1>
+      <p class="lede">Your website is a commercial system. It attracts demand, explains value, handles transactions and brings customers back. TSM Nexus diagnoses where that system underperforms, prioritises what to fix first, and implements the work.</p>
+      <div class="hero-cta">
+        <a class="btn" href="#contact">Book a Website Revenue Diagnostic
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#method">How the method works</a>
+      </div>
+    </div>
+
+    <div class="system" aria-label="Diagram: the website as a commercial system of seven connected components">
+      <svg viewBox="0 0 520 520" role="img">
+        <g id="spokes"></g>
+        <circle cx="260" cy="260" r="92" fill="#0A0C17" stroke="url(#gLine)" stroke-width="1.5"/>
+        <use href="#mark" x="225" y="198" width="70" height="60"/>
+        <text class="core-t" x="260" y="290" text-anchor="middle">Your website</text>
+        <text class="core-s" x="260" y="310" text-anchor="middle">Commercial system</text>
+        <g id="nodes"></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- APPROACH -->
+<section class="rule" id="approach">
+  <div class="wrap split">
+    <div class="copy">
+      <div class="label">The problem</div>
+      <h2>Websites are managed in fragments. Customers experience one journey.</h2>
+      <p>Marketing, design, development, SEO, analytics and e-commerce each improve their own numbers. Meanwhile a campaign brings the right visitors to a page that doesn't explain the offer, or a checkout works technically but loses people on delivery costs.</p>
+      <p class="pull">More traffic isn't automatically more profitable revenue. A faster page is good, but did it help customers buy?</p>
+      <p>Website Revenue Intelligence connects these pieces so you can see the whole system and fix it in the right order.</p>
+    </div>
+    <div class="frag" aria-label="Fragmented teams joined into one view">
+      <div><b>Marketing</b><span>Campaign metrics</span></div>
+      <div><b>Design</b><span>Look and feel</span></div>
+      <div><b>Development</b><span>Tickets shipped</span></div>
+      <div><b>SEO</b><span>Rankings</span></div>
+      <div><b>Analytics</b><span>Sessions, orders</span></div>
+      <div><b>E-commerce</b><span>Catalogue, ops</span></div>
+      <div class="one"><b>One commercial view</b><span>How well does the website create, capture and keep customer value?</span></div>
+    </div>
+  </div>
+
+  <div class="wrap" style="margin-top:72px">
+    <div class="isnot">
+      <div class="yes"><h3>What it is</h3>
+        <ul><li>A business-focused diagnostic discipline</li><li>A link between experience, technology and commercial metrics</li><li>A prioritised improvement process</li><li>Qualitative and quantitative evidence together</li><li>A cycle of diagnosis, implementation and measurement</li></ul></div>
+      <div class="no"><h3>What it isn't</h3>
+        <ul><li>A cosmetic website review</li><li>A promise that a redesign will increase revenue</li><li>A long, unranked list of defects</li><li>A score produced by an automated scanner</li><li>A one-off report with no follow-through</li></ul></div>
+    </div>
+    <p class="def"><b>Working definition</b>Website Revenue Intelligence combines business context, customer behaviour, technical assessment and commercial measurement to understand how your website contributes to acquisition, conversion and customer value, then prioritises improvements by impact, confidence and effort.</p>
+  </div>
+</section>
+
+<!-- METHOD: 13 LAYERS -->
+<section class="rule" id="method">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">The method</div>
+      <h2>13 diagnostic layers, from business context to retention.</h2>
+      <p class="lede">Every engagement maps your website through the same 13 layers, applied in proportion to your business. A 144-parameter framework makes the assessment consistent and repeatable.</p>
+    </div>
+    <ol class="strata" id="strata"></ol>
+    <div class="counts">
+      <div><b>144</b><span>parameters, each with evidence, severity and confidence</span></div>
+      <div><b>13</b><span>analytical layers</span></div>
+      <div><b>6</b><span>intelligence dimensions in your Health Profile</span></div>
+      <div><b>25</b><span>priority leaks ranked for action</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- EVIDENCE -->
+<section class="rule">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Evidence standards</div>
+      <h2>We tell you how sure we are.</h2>
+      <p class="lede">A plausible explanation isn't a proven cause. Every finding carries a confidence label and every parameter is scored on the same rubric, so you know what's certain and what needs testing.</p>
+    </div>
+    <div class="twin">
+      <div class="inst">
+        <h3>Confidence labels</h3>
+        <div class="conf">
+          <div><span class="pill o">Observed</span><span>Directly visible or reproducible, such as a broken link or missing delivery information.</span></div>
+          <div><span class="pill d">Data-supported</span><span>Shown by reliable analytics or operational data, such as a measurable funnel drop-off.</span></div>
+          <div><span class="pill r">Research-supported</span><span>Backed by customer research, usability testing or credible external evidence.</span></div>
+          <div><span class="pill h">Hypothesis</span><span>A plausible explanation that still needs validating before we act on it.</span></div>
+        </div>
+      </div>
+      <div class="inst">
+        <h3>Parameter scoring, 0 to 5</h3>
+        <div class="scale">
+          <div><span class="blk">0</span><small>Absent or critically broken</small></div>
+          <div><span class="blk">1</span><small>Severely deficient</small></div>
+          <div><span class="blk">2</span><small>Weak, material friction</small></div>
+          <div><span class="blk">3</span><small>Adequate, room to improve</small></div>
+          <div><span class="blk">4</span><small>Strong, minor gaps</small></div>
+          <div><span class="blk">5</span><small>Highly effective</small></div>
+        </div>
+        <p class="note">Items that don't apply are marked N/A. Items we couldn't assess are recorded as "not assessed", never as failures.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRIORITISATION -->
+<section class="rule">
+  <div class="wrap matrix-wrap">
+    <div class="matrix" aria-label="Prioritisation matrix: impact against effort">
+      <div class="q"><b>Strategic improvements</b><span>High impact, more design or engineering. Planned and tested.</span></div>
+      <div class="q win"><b>Quick wins</b><span>Clear evidence, low effort. Done first.</span></div>
+      <div class="q defer"><b>Defer or reject</b><span>Low value, weak evidence or high risk.</span></div>
+      <div class="q"><b>Foundational work</b><span>Analytics, reliability and technical debt that unlock everything else.</span></div>
+      <div class="ax y"><span>Lower impact</span><span>Higher impact</span></div>
+      <div class="ax x"><span>More effort</span><span>Less effort</span></div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:22px;min-width:0">
+      <div class="label">Prioritisation</div>
+      <h2>Not everything deserves fixing first.</h2>
+      <p class="lede">A diagnostic is only valuable if it helps you decide. Each finding is weighed on five questions before it earns a place on your roadmap.</p>
+      <div class="pr-dims">
+        <div><b>Impact</b><span>If it's real and fixed, what outcome could improve?</span></div>
+        <div><b>Confidence</b><span>How strong is the evidence?</span></div>
+        <div><b>Effort</b><span>How much time, cost and coordination does it need?</span></div>
+        <div><b>Reach</b><span>How many customers or journeys does it affect?</span></div>
+        <div><b>Risk</b><span>Could it create new problems or depend on other work?</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="rule" id="services">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Services</div>
+      <h2>From diagnosis to measured outcome.</h2>
+      <p class="lede">Start with a diagnostic, or take us through the full cycle. Each stage hands the next one something concrete.</p>
+    </div>
+    <div class="svc">
+      <article><span class="step">Diagnose</span><h3>Website Revenue Diagnostic</h3><p>A full assessment across 13 layers and 144 parameters with root causes, not symptoms.</p>
+        <ul><li>Website Health Profile</li><li>Ranked priority leaks</li><li>Revenue Opportunity Map</li></ul></article>
+      <article><span class="step">Prioritise</span><h3>Improvement Roadmap</h3><p>Findings sorted into quick wins, strategic work and foundations, each scoped and estimated.</p>
+        <ul><li>Intervention roadmap</li><li>Effort and dependencies</li><li>Agreed success measures</li></ul></article>
+      <article><span class="step">Implement</span><h3>Implementation Sprints</h3><p>Our team ships the agreed fixes across UX, frontend, technical performance and SEO.</p>
+        <ul><li>Mobile and page improvements</li><li>Technical and SEO fixes</li><li>Analytics corrections</li></ul></article>
+      <article><span class="step">Measure</span><h3>Validation &amp; Intelligence</h3><p>Baseline before, measurement after, and an honest read of what changed and why.</p>
+        <ul><li>Before-and-after assessment</li><li>QA and measurement review</li><li>Next-stage roadmap</li></ul></article>
+    </div>
+    <div class="tagline-big" aria-label="Innovate. Optimize. Scale."><span>Innovate.</span><span>Optimize.</span><span>Scale.</span></div>
+  </div>
+</section>
+
+<!-- REVENUE MODEL -->
+<section class="rule" id="model">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">The revenue model</div>
+      <h2>See what a conversion change is worth to you.</h2>
+      <p class="lede">Gross revenue ≈ sessions × conversion rate × average order value. Move the sliders to model a scenario for your own store.</p>
+    </div>
+    <div class="calc">
+      <div class="in">
+        <div class="cur" role="group" aria-label="Currency">
+          <button type="button" id="cur-inr" aria-pressed="true">₹ INR</button>
+          <button type="button" id="cur-usd" aria-pressed="false">$ USD</button>
+        </div>
+        <div class="fld"><label for="c-sess">Monthly sessions <output id="o-sess"></output></label><input type="range" id="c-sess" min="5000" max="500000" step="5000" value="100000"></div>
+        <div class="fld"><label for="c-cvr">Current conversion rate <output id="o-cvr"></output></label><input type="range" id="c-cvr" min="0.2" max="5" step="0.1" value="1.5"></div>
+        <div class="fld"><label for="c-aov">Average order value <output id="o-aov"></output></label><input type="range" id="c-aov" min="0" max="100" step="1" value="40"></div>
+        <div class="fld"><label for="c-up">Scenario conversion rate <output id="o-up"></output></label><input type="range" id="c-up" min="0.2" max="6" step="0.1" value="1.8"></div>
+      </div>
+      <div class="out" aria-live="polite">
+        <div class="row"><span>Current monthly revenue</span><b id="r-now"></b></div>
+        <div class="row"><span>Scenario monthly revenue</span><b id="r-new"></b></div>
+        <div class="row big"><span>Monthly difference</span><b id="r-diff"></b></div>
+        <p class="fine">A scenario calculation, not a forecast or promise. It assumes traffic mix, pricing, stock and measurement stay the same. Real outcomes need your data and a proper before-and-after measurement.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMME -->
+<section class="rule">
+  <div class="wrap">
+    <div class="feature">
+      <div class="copy">
+        <div class="label">Now enrolling</div>
+        <h2>The 2027 Website Rebirth Programme.</h2>
+        <p>A full Website Revenue Diagnostic followed by a 30-day sprint that implements your 25 highest-priority fixes. Open to 30 businesses across three cohorts of 10.</p>
+        <div><a class="btn" href="https://claude.ai/artifact/5WoE7oEuKpE8gKVfs3wgmc" target="_blank" rel="noopener">Explore the programme
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+      </div>
+      <div class="facts">
+        <div><b>₹49,999</b><span>India</span></div>
+        <div><b>$999</b><span>International</span></div>
+        <div><b>30 days</b><span>Implementation sprint</span></div>
+        <div><b>Nov 29</b><span>Applications close</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSIGHTS -->
+<section class="rule" id="insights">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="label">Insights</div>
+      <h2>Research behind the method.</h2>
+    </div>
+    <div class="ins">
+      <article class="lead">
+        <svg><use href="#mark"/></svg>
+        <span class="k">White paper · November 2026</span>
+        <h3>Website Revenue Intelligence</h3>
+        <p>The discipline of understanding, measuring and improving how digital experiences contribute to business performance. Includes the full 13-layer architecture and the 144-parameter framework.</p>
+        <a href="#contact" data-topic="Request the white paper">Request a copy →</a>
+      </article>
+      <article><span class="k">Technical performance</span><h3>What Core Web Vitals actually tell you</h3><p>Loading, interactivity and visual stability are experience signals, not guarantees of rankings or revenue. How to read field data properly.</p></article>
+      <article><span class="k">Checkout</span><h3>Not every abandoned cart is a defect</h3><p>Some abandonment is ordinary browsing. How to separate fixable checkout friction from normal shopping behaviour.</p></article>
+      <article><span class="k">Measurement</span><h3>Guardrails for every change</h3><p>A higher conversion rate can hide weaker margins. Why every intervention needs a primary measure and a guardrail.</p></article>
+      <article><span class="k">Economics</span><h3>Revenue per session, explained</h3><p>Why conversion rate alone misleads, and the metric groups that belong together.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="rule contact" id="contact">
+  <div class="wrap">
+    <div class="copy">
+      <div class="label">Start here</div>
+      <h2>Find out where your website is leaking.</h2>
+      <p class="lede">Tell us about your business and website. We'll review it and reply within one working day with how we can help.</p>
+      <ul>
+        <li>For e-commerce, D2C and lead-generation businesses</li>
+        <li>Shopify, WordPress, WooCommerce and custom builds</li>
+        <li>India and international clients</li>
+      </ul>
+    </div>
+    <form id="contactForm" novalidate>
+      <div class="f"><label for="c-name">Your name</label><input id="c-name" name="name" autocomplete="name" required></div>
+      <div class="f"><label for="c-email">Work email</label><input id="c-email" name="email" type="email" autocomplete="email" required></div>
+      <div class="f"><label for="c-company">Company</label><input id="c-company" name="company" autocomplete="organization" required></div>
+      <div class="f"><label for="c-site">Website URL</label><input id="c-site" name="website" type="url" placeholder="https://" required></div>
+      <div class="f full"><label for="c-topic">I'm interested in</label>
+        <select id="c-topic" name="topic">
+          <option>Website Revenue Diagnostic</option>
+          <option>2027 Website Rebirth Programme</option>
+          <option>Implementation support</option>
+          <option>Request the white paper</option>
+          <option>Something else</option>
+        </select></div>
+      <div class="f full"><label for="c-msg">What would you like your website to do better?</label><textarea id="c-msg" name="message"></textarea></div>
+      <button class="btn" type="submit">Send enquiry</button>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <a class="brand" href="#top" aria-label="TSM Nexus home"><svg><use href="#mark"/></svg><span class="word"><b>TSM</b><strong class="grad">NEXUS</strong><i>Innovate . Optimize . Scale</i></span></a>
+        <p class="about">TSM Nexus Private Limited. Website Revenue Intelligence for businesses that treat their website as a commercial asset.</p>
+      </div>
+      <div><h4>Company</h4><ul><li><a href="#approach">Approach</a></li><li><a href="#method">Method</a></li><li><a href="#insights">Insights</a></li></ul></div>
+      <div><h4>Services</h4><ul><li><a href="#services">Diagnostic</a></li><li><a href="#services">Implementation</a></li><li><a href="https://claude.ai/artifact/5WoE7oEuKpE8gKVfs3wgmc" target="_blank" rel="noopener">2027 Rebirth Programme</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="#contact">Book a diagnostic</a></li><li><a href="#contact" data-topic="Request the white paper">White paper</a></li></ul></div>
+    </div>
+    <div class="bottom"><span>© 2026 TSM Nexus Private Limited</span><span class="tagline">Innovate . Optimize . Scale</span></div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // mobile menu
+  var nav = document.getElementById('nav'), mb = document.getElementById('menuBtn');
+  mb.addEventListener('click', function(){ var o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o); });
+  nav.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', function(){ nav.classList.remove('open'); mb.setAttribute('aria-expanded', false); }); });
+
+  // system diagram
+  var NS = 'http://www.w3.org/2000/svg';
+  var comps = [['Acquisition','Right visitors?'],['Positioning','Is the value clear?'],['Discovery','Can they find it?'],['Conversion','Can they buy?'],['Technology','Does it work?'],['Measurement','Can you see it?'],['Retention','Do they return?']];
+  var spokes = document.getElementById('spokes'), nodes = document.getElementById('nodes');
+  comps.forEach(function(c,i){
+    var a = -Math.PI/2 + i*2*Math.PI/comps.length, R = 196;
+    var x = 260 + R*Math.cos(a), y = 260 + R*Math.sin(a);
+    var l = document.createElementNS(NS,'line');
+    l.setAttribute('x1',260+92*Math.cos(a)); l.setAttribute('y1',260+92*Math.sin(a)); l.setAttribute('x2',x); l.setAttribute('y2',y); l.setAttribute('class','spoke');
+    spokes.appendChild(l);
+    var g = document.createElementNS(NS,'g'); g.setAttribute('class','node');
+    var w = 132, h = 50, rx = Math.min(Math.max(x - w/2, 2), 518 - w), ry = Math.min(Math.max(y - h/2, 2), 518 - h);
+    g.innerHTML = '<rect x="'+rx+'" y="'+ry+'" width="'+w+'" height="'+h+'" rx="12"/>' +
+      '<text x="'+(rx+w/2)+'" y="'+(ry+21)+'" text-anchor="middle">'+c[0]+'</text>' +
+      '<text class="q" x="'+(rx+w/2)+'" y="'+(ry+38)+'" text-anchor="middle">'+c[1]+'</text>';
+    nodes.appendChild(g);
+  });
+
+  // 13 layers
+  var layers = [
+    ['Business context','Business and revenue model, target segments, product economics and the website’s role.'],
+    ['Positioning','Audience clarity, differentiation, category framing and competitive alternatives.'],
+    ['Messaging','Value proposition, benefit clarity, product claims, calls to action and objection handling.'],
+    ['Acquisition','Traffic sources, campaign-to-page fit, landing-page relevance and audience quality.'],
+    ['Information architecture','Navigation, taxonomy, category structure, search, filtering and product discovery.'],
+    ['User experience','Task completion, usability, cognitive load, accessibility and mobile friction.'],
+    ['Design and interface','Visual hierarchy, consistency, readability, feedback and responsive layouts.'],
+    ['Conversion architecture','Primary actions, forms, product selection, cart, checkout and payment.'],
+    ['Trust and credibility','Company information, reviews, policies, security and purchase reassurance.'],
+    ['Technical performance','Loading, responsiveness, visual stability, reliability and technical errors.'],
+    ['Search and discoverability','Crawlability, indexation, structured data, internal linking and search presentation.'],
+    ['Analytics and measurement','Event design, funnel coverage, data quality, attribution and governance.'],
+    ['Revenue and retention','Order value, contribution, returns, repeat purchase and lifecycle journeys.']
+  ];
+  var ol = document.getElementById('strata');
+  layers.forEach(function(l,i){
+    var li = document.createElement('li');
+    li.style.setProperty('--h', Math.round(192 + i*(290-192)/12));
+    li.innerHTML = '<span class="bar-c"></span><span class="n">'+String(i+1).padStart(2,'0')+'</span><div><h3>'+l[0]+'</h3><p>'+l[1]+'</p></div>';
+    ol.appendChild(li);
+  });
+
+  // revenue model
+  var cur = 'INR';
+  var aovScale = { INR: function(v){ return 500 + v*45; }, USD: function(v){ return 10 + v*2.4; } };
+  var $ = function(id){ return document.getElementById(id); };
+  function money(n){
+    if (cur === 'INR') return '₹' + Math.round(n).toLocaleString('en-IN');
+    return '$' + Math.round(n).toLocaleString('en-US');
+  }
+  function calc(){
+    var s = +$('c-sess').value, c = +$('c-cvr').value, u = +$('c-up').value, aov = aovScale[cur](+$('c-aov').value);
+    $('o-sess').textContent = s.toLocaleString(cur==='INR'?'en-IN':'en-US');
+    $('o-cvr').textContent = c.toFixed(1) + '%';
+    $('o-up').textContent = u.toFixed(1) + '%';
+    $('o-aov').textContent = money(aov);
+    var now = s*c/100*aov, nw = s*u/100*aov, d = nw - now;
+    $('r-now').textContent = money(now);
+    $('r-new').textContent = money(nw);
+    $('r-diff').textContent = (d >= 0 ? '+' : '−') + money(Math.abs(d));
+  }
+  ['c-sess','c-cvr','c-aov','c-up'].forEach(function(id){ $(id).addEventListener('input', calc); });
+  function setCur(c){ cur = c; $('cur-inr').setAttribute('aria-pressed', c==='INR'); $('cur-usd').setAttribute('aria-pressed', c==='USD'); calc(); }
+  $('cur-inr').addEventListener('click', function(){ setCur('INR'); });
+  $('cur-usd').addEventListener('click', function(){ setCur('USD'); });
+  calc();
+
+  // topic preselect
+  document.querySelectorAll('[data-topic]').forEach(function(a){
+    a.addEventListener('click', function(){ $('c-topic').value = a.dataset.topic; });
+  });
+
+  // contact form. Set window.TSM_FORM_ENDPOINT to a CRM/webhook URL when deploying.
+  var form = $('contactForm');
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var bad = Array.prototype.filter.call(form.querySelectorAll('[required]'), function(i){ return !i.checkValidity(); });
+    form.querySelectorAll('input,textarea,select').forEach(function(i){ i.style.borderColor = ''; });
+    if (bad.length){ bad.forEach(function(i){ i.style.borderColor = 'var(--crit)'; }); bad[0].focus(); return; }
+    var data = Object.fromEntries(new FormData(form).entries());
+    var done = function(){
+      var name = (data.name||'').split(' ')[0].replace(/[<>&"]/g,'');
+      form.innerHTML = '<div class="done"><span class="label">Enquiry received</span><h3>Thanks' + (name ? ', ' + name : '') + '.</h3><p>We’ll review your website and reply within one working day.</p></div>';
+    };
+    if (window.TSM_FORM_ENDPOINT){ fetch(window.TSM_FORM_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}).then(done,done); }
+    else { done(); }
+  });
+})();
+</script>

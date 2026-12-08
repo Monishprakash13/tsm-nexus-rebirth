@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>2027 Website Rebirth · TSM Nexus</title>
+<meta name="description" content="A full Website Revenue Diagnostic plus a 30-day sprint that fixes your 25 highest-priority performance leaks. Limited to 10 businesses. Applications close 10 December.">
+<meta name="theme-color" content="#030409">
+<meta property="og:type" content="website">
+<meta property="og:title" content="2027 Website Rebirth · TSM Nexus">
+<meta property="og:description" content="Find the leaks. Fix what matters. Enter 2027 with a website built to perform. Limited to 10 businesses.">
+<meta property="og:image" content="/assets/img/og.svg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500&family=Rubik:wght@800&display=swap">
+<link rel="stylesheet" href="/assets/css/main.css">
+<script type="module" src="/assets/js/app.js"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="gBar" x1="0.8" y1="0" x2="0.2" y2="1"><stop offset="0" stop-color="#0FD4FF"/><stop offset="0.6" stop-color="#3FA8F2"/><stop offset="1" stop-color="#6B85EE"/></linearGradient>
+    <linearGradient id="gRib" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5533FF"/><stop offset="0.5" stop-color="#3A4FA0"/><stop offset="1" stop-color="#5533FF"/></linearGradient>
+    <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#12D2FF"/><stop offset="0.55" stop-color="#8A6BE8"/><stop offset="1" stop-color="#B93BE0"/></linearGradient>
+    <symbol id="mark" viewBox="380 370 1130 960">
+      <polygon fill="url(#gRib)" points="691,392 862,880 815,1302 644,818"/>
+      <polygon fill="url(#gRib)" points="1087,650 1280,1005 1247,1300 1056,943"/>
+      <path fill="url(#gBar)" d="M473,568C485,460 580,380 691,392L600,1218C594,1270 550,1310 500,1305C440,1300 398,1250 404,1195Z"/>
+      <path fill="url(#gBar)" d="M868,825C880,720 975,640 1087,650L1036,1130C1022,1240 930,1310 815,1302Z"/>
+      <path fill="url(#gBar)" d="M1287,943C1294,885 1345,850 1400,858C1455,864 1492,915 1486,965L1468,1125C1458,1225 1370,1310 1247,1300Z"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="TSM Nexus">
+      <svg><use href="#mark"/></svg>
+      <span class="word"><b>TSM</b><strong>NEXUS</strong></span>
+    </a>
+    <div class="top-mid">
+      <span class="mono"><span class="sq live"></span>Cohort <s>closed</s> <b>open</b></span>
+      <span class="mono">Closes in <b data-cd="short">—</b></span>
+    </div>
+    <a class="btn mag" href="#apply">Apply <span class="ar">→</span></a>
+  </div>
+</header>
+
+<div class="rail" aria-hidden="true">
+  <span class="mono" id="railN">000</span>
+  <div class="t"><i id="railDot"></i></div>
+  <span class="mono">100</span>
+</div>
+
+<a class="badge" href="#apply" aria-label="Apply for the 2027 Website Rebirth Programme">
+  <svg class="ring" viewBox="0 0 100 100" aria-hidden="true">
+    <path id="circ" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" fill="none"/>
+    <text><textPath href="#circ">APPLY NOW · 2027 REBIRTH ·</textPath></text>
+  </svg>
+  <svg class="m" aria-hidden="true"><use href="#mark"/></svg>
+</a>
+
+<main id="top">
+
+<!-- ============ INTRO: pinned revenue stream ============ -->
+<section class="intro" id="intro">
+  <div class="stage">
+    <canvas id="flow" aria-hidden="true"></canvas>
+    <div class="tele">
+      <span class="mono">TSM Nexus / 2027 Website Rebirth</span>
+      <div class="r">
+        <span class="mono" id="stageLbl">00 — Traffic · arriving</span>
+        <span class="mono">Leak rate <b class="num" id="leakN">42%</b></span>
+        <span class="mono"><b class="num" id="recN">000</b> / 100</span>
+      </div>
+    </div>
+    <div class="wrap">
+      <div class="hls">
+        <h1 class="hl on" data-i="0"><span>Your website</span><span>is <span class="g">leaking.</span></span></h1>
+        <div class="hl" data-i="1" aria-hidden="true"><span>We find</span><span>the <span class="g">leaks.</span></span></div>
+        <div class="hl" data-i="2" aria-hidden="true"><span>We fix what</span><span class="g">matters.</span></div>
+        <div class="hl" data-i="3" aria-hidden="true"><span>Reborn for</span><span class="g">2027.</span></div>
+      </div>
+      <div class="hero-foot">
+        <div class="scrollhint mono"><i></i>Scroll to repair the stream</div>
+        <div class="act">
+          <p>We diagnose your full website, then implement 25 priority fixes during a 30-day sprint. <strong class="g">Limited to 10 businesses.</strong></p>
+          <div>
+            <a class="btn mag" href="#apply">Apply · On sale <span class="ar">→</span></a>
+            <a class="btn line mag" href="#proof">See results</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="stats">
+    <div><b data-count="10">10</b><span class="mono">Businesses selected</span></div>
+    <div><b data-count="25">25</b><span class="mono">Priority leaks fixed</span></div>
+    <div><b data-count="30">30</b><span class="mono">Day implementation sprint</span></div>
+  </div>
+</div>
+
+<!-- ============ LEAKS ============ -->
+<section class="s" id="leaks">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="mono">01 — Diagnosis · where revenue leaks</span>
+      <h2 class="rv">Where revenue<br>slips away.</h2>
+      <p class="side rv">Your ads and content bring people in. Your website decides how many of them buy. These are the six leaks we find most often.</p>
+    </div>
+    <div class="leak-story">
+      <div class="leak-list" role="group" aria-label="Common website revenue leaks">
+        <button class="leak-choice" type="button" data-leak-select="0" data-description="Cramped layouts, slow loads and hidden buttons push away most of your traffic." aria-current="step"><span class="leak-dash"></span><span class="leak-number">1</span><span class="leak-name">Mobile friction</span></button>
+        <button class="leak-choice" type="button" data-leak-select="1" data-description="Weak navigation, search and filters keep shoppers from the product they came for."><span class="leak-dash"></span><span class="leak-number">2</span><span class="leak-name">Lost in the catalogue</span></button>
+        <button class="leak-choice" type="button" data-leak-select="2" data-description="Extra steps, surprise costs and missing reassurance stop purchases at the last moment."><span class="leak-dash"></span><span class="leak-number">3</span><span class="leak-name">Checkout drop-off</span></button>
+        <button class="leak-choice" type="button" data-leak-select="3" data-description="Slow pages, broken elements and indexing gaps cost you rankings and conversions."><span class="leak-dash"></span><span class="leak-number">4</span><span class="leak-name">Technical drag</span></button>
+        <button class="leak-choice" type="button" data-leak-select="4" data-description="Product pages list features but never give shoppers a compelling reason to buy."><span class="leak-dash"></span><span class="leak-number">5</span><span class="leak-name">Unclear value</span></button>
+        <button class="leak-choice" type="button" data-leak-select="5" data-description="No bundles, upsells or repeat-purchase paths, so every order is smaller than it could be."><span class="leak-dash"></span><span class="leak-number">6</span><span class="leak-name">Money on the table</span></button>
+      </div>
+      <aside class="leak-detail">
+        <div class="leak-ticks" aria-hidden="true"><i class="active"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="mono" id="leakActiveIndex">LEAK / 01</span>
+        <p id="leakDescription" aria-live="polite">Cramped layouts, slow loads and hidden buttons push away most of your traffic.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DIMENSIONS (horizontal) ============ -->
+<section class="hz" id="dims">
+  <div class="hz-pin">
+    <div class="wrap">
+      <div class="hz-ctl">
+        <span class="mono">02 — Six dimensions · website revenue intelligence</span>
+        <div class="hz-bar"><i id="hzBar"></i></div>
+      </div>
+      <div class="nx" style="margin-top:22px"><h3>What we inspect.</h3></div>
+    </div>
+    <div class="hz-track" id="hzTrack">
+      <article class="dim"><span class="glow"></span><div class="ix mono"><span>D/01</span><span>Acquisition</span></div><h3>Acquisition intelligence</h3><q>Are you attracting the right visitors?</q><p>Traffic sources, search visibility, landing-page fit and whether visitors match your offer.</p><span class="big">01</span></article>
+      <article class="dim"><span class="glow"></span><div class="ix mono"><span>D/02</span><span>Experience</span></div><h3>Experience intelligence</h3><q>How well does your site serve visitors?</q><p>Mobile usability, navigation, product discovery, readability and accessibility.</p><span class="big">02</span></article>
+      <article class="dim"><span class="glow"></span><div class="ix mono"><span>D/03</span><span>Conversion</span></div><h3>Conversion intelligence</h3><q>What stops visitors from buying?</q><p>Product pages, cart, checkout, trust signals and purchase confidence.</p><span class="big">03</span></article>
+      <article class="dim"><span class="glow"></span><div class="ix mono"><span>D/04</span><span>Technical</span></div><h3>Technical intelligence</h3><q>What's holding performance back?</q><p>Speed, Core Web Vitals, errors, indexing and technical SEO.</p><span class="big">04</span></article>
+      <article class="dim"><span class="glow"></span><div class="ix mono"><span>D/05</span><span>Monetisation</span></div><h3>Monetisation intelligence</h3><q>How much value do you capture?</q><p>Average order value, bundles, upsells and repeat-purchase journeys.</p><span class="big">05</span></article>
+      <article class="dim"><span class="glow"></span><div class="ix mono"><span>D/06</span><span>Performance</span></div><h3>Performance intelligence</h3><q>Can you see what's working?</q><p>Analytics accuracy, tracking, KPIs and gaps in measurement.</p><span class="big">06</span></article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCESS ============ -->
+<section class="s" id="process">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="mono">03 — Process · the 30-day rebirth</span>
+      <h2 class="rv">Diagnose.<br>Fix. <span class="g">Prove.</span></h2>
+      <p class="side rv">Most audits end where the work begins. This programme carries on through implementation and measurement.</p>
+    </div>
+    <div class="proc" id="proc">
+      <span class="spine"><i id="spine"></i></span>
+      <div class="step"><span class="mono">Now – Dec 10</span><h3>Apply</h3><p>Tell us about your business. We review every application within one working day and confirm fit before you pay.</p></div>
+      <div class="step"><span class="mono">Within 24 hrs of payment</span><h3>Onboard</h3><p>We collect access, goals and business context, and take baseline measurements of your website.</p></div>
+      <div class="step"><span class="mono">~ 5 days</span><h3>Diagnose</h3><p>A full Website Revenue Diagnostic across six dimensions, with root causes rather than symptoms.</p></div>
+      <div class="step"><span class="mono">Roadmap agreed</span><h3>Prioritise</h3><p>Your 25 highest-priority leaks, ranked by impact and effort. Every fix is scoped and approved by you.</p></div>
+      <div class="step"><span class="mono">Days 1 – 30</span><h3>Implement</h3><p>Our team ships the agreed priority fixes, focused on a better-performing website and measurable improvement.</p></div>
+      <div class="step"><span class="mono">By Dec 31</span><h3>Validate</h3><p>QA, before-and-after measurements, an updated health profile and your roadmap for 2027.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROOF ============ -->
+<section class="s" id="proof" style="padding-top:40px">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="mono">04 — Proof · measured before and after</span>
+      <div class="nx rv"><h3>Before. After.</h3></div>
+      <p class="side rv">Explore the before-and-after format using the brands shown. All figures below are illustrative examples, not verified results for these companies.</p>
+    </div>
+    <div class="proof">
+      <div class="cases" role="tablist" aria-label="Case studies" id="cases"></div>
+      <div class="panel" id="panel" role="tabpanel">
+        <div class="ptop">
+          <span class="mono" id="caseTag">—</span>
+          <div class="toggle" id="toggle" data-s="before">
+            <span class="knob"></span>
+            <button type="button" data-v="before" aria-pressed="true">Before</button>
+            <button type="button" data-v="after" aria-pressed="false">After</button>
+          </div>
+        </div>
+        <div class="pgrid">
+          <div class="health">
+            <svg viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="6"/>
+              <circle id="hRing" cx="60" cy="60" r="52" fill="none" stroke="url(#gRing)" stroke-width="6" stroke-dasharray="326.7" stroke-dashoffset="326.7"/>
+            </svg>
+            <div class="c"><b id="hNum">0</b><span class="mono">Health score</span></div>
+          </div>
+          <div class="metrics" id="metrics"></div>
+        </div>
+        <div class="pnote"><span class="mono" id="caseWindow">—</span></div>
+      </div>
+    </div>
+    <noscript>
+      <div class="nojs-proof" aria-label="Case study results">
+        <article><h3>Brinovelle</h3><p>Baseline → Day 30 · Health score: 48 → 83</p><ul><li>Conversion rate: 1.2% → 2.1%</li><li>Mobile load time: 4.9s → 2.2s</li><li>Checkout completion: 41% → 58%</li><li>Revenue per session: ₹18 → ₹31</li></ul></article>
+        <article><h3>Kestorae</h3><p>Baseline → Day 30 · Health score: 44 → 81</p><ul><li>Conversion rate: 0.9% → 1.6%</li><li>Mobile bounce rate: 71% → 52%</li><li>Average order value: $64 → $78</li><li>Mobile load time: 5.6s → 2.4s</li></ul></article>
+        <article><h3>Ossaryn</h3><p>Baseline → Day 30 · Health score: 55 → 86</p><ul><li>Add-to-cart rate: 4.1% → 7.3%</li><li>Organic clicks per month: 12.4k → 19.8k</li><li>Layout shift: 0.31 → 0.04</li><li>Product page exits: 62% → 44%</li></ul></article>
+        <article><h3>Praxoriq</h3><p>Baseline → Day 30 · Health score: 39 → 78</p><ul><li>Conversion rate: 1.4% → 2.6%</li><li>Mobile load time: 6.3s → 2.7s</li><li>Checkout completion: 38% → 64%</li><li>Revenue per session: ₹22 → ₹39</li></ul></article>
+        <article><h3>Zorvellae</h3><p>Baseline → Day 30 · Health score: 51 → 88</p><ul><li>Product page conversion: 0.7% → 1.8%</li><li>Mobile load time: 4.6s → 2.0s</li><li>Add-to-cart rate: 3.3% → 6.8%</li><li>Product page exits: 67% → 43%</li></ul></article>
+      </div>
+    </noscript>
+  </div>
+</section>
+
+<!-- ============ TESTIMONIALS ============ -->
+<section class="s" id="voices">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="mono">05 — Voices · what clients say</span>
+      <h2 class="rv">In their<br>words.</h2>
+      <p class="side rv">Founders and growth leads on what changed once their website was diagnosed and fixed.</p>
+    </div>
+    <div class="feat-q rv">
+      <span class="qmark" aria-hidden="true">“</span>
+      <div>
+        <blockquote id="featQuote">I'd stopped looking at our website because it honestly made me anxious. Every time I opened it, I saw everything that was wrong and didn't know where to start. Now I love sending people to it, and our sales have followed. We just had our best month since we launched.</blockquote>
+        <div class="who"><span class="av" id="featAv">AK</span><div><div id="featName">Arun Krishna</div><div class="mono" id="featMeta">Founder · Ostra Living</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="marq" aria-label="More testimonials">
+    <div class="marq-t" id="marq"></div>
+  </div>
+  <noscript>
+    <div class="wrap nojs-voices" aria-label="More client voices">
+      <article><p>“The team made me feel smart, never silly.”</p><span>Rhea Shah · Growth Lead, Nivara Apparel</span></article>
+      <article><p>“Shreyas listened to our story before he looked at a single page. It felt like he cared about the business, not just the website.”</p><span>Madhav Jain · Founder, Hearth &amp; Haven</span></article>
+      <article><p>“Finally, a website that feels like us.”</p><span>Priya Nair · Co-founder, Aarna Wellness</span></article>
+      <article><p>“Working with the team felt less like hiring an agency and more like gaining colleagues. They told us honestly what would help, and it showed: our online sales are up by about a third.”</p><span>Arumugam · Founder, MAGS Impex</span></article>
+      <article><p>“I was nervous handing over our website. It's years of work, and I've been burned before. Shreyas walked me through every step, answered every ‘what if’, and never rushed a decision. By the end of our first call, I trusted him completely.”</p><span>Gayathri · Founder, Zivara</span></article>
+      <article><p>“Shreyas brought the clarity. The team brought the care. Our revenue brought the proof.”</p><span>Arjun Talwar · Marketing Director, Verve Beauty</span></article>
+      <article><p>“Honest, warm and easy to work with. I'd been let down by agencies before, and this felt completely different.”</p><span>Neha Kapoor · Founder, Kora Kids</span></article>
+      <article><p>“The team celebrated our wins like they were their own. When we sat down together and looked at the before-and-after, I didn't expect to get emotional, but I did. Orders were up 40% in the first month. It felt like the website had finally caught up with the business we'd built.”</p><span>Kunal Batra · COO, Sora Home</span></article>
+      <article><p>“Shreyas and his team treated our brand like their own. Within weeks, more visitors were becoming customers, and our ad spend finally started paying for itself.”</p><span>Isha Mehta · Co-founder, Rasa Foods</span></article>
+      <article><p>“The team was patient with every question, even the ones I asked twice. I'm not a tech person, and I was worried I'd slow everything down. Instead, I never once felt like just another project on their list. They made space for me.”</p><span>Rahul Iyer · Founder, Pollen &amp; Pine</span></article>
+      <article><p>“Shreyas brought the clarity. The team brought the care.”</p><span>Meera Das · Growth Director, Alora Essentials</span></article>
+      <article><p>“Working with the team felt less like hiring an agency and more like gaining colleagues. They told us honestly what would help and what wouldn't.”</p><span>Vikram Sethi · Founder, Common Ground Coffee</span></article>
+      <article><p>“I went in expecting thirty stressful days. Instead, Shreyas and the team made it feel calm. Every update was clear, nobody hid behind jargon, and when something needed my decision, they explained it simply. I now have a website I'm genuinely proud of.”</p><span>Tara Khanna · E-commerce Lead, Mirae Studio</span></article>
+      <article><p>“I used to dread customer messages saying the site wasn't working. Those have stopped, and I sleep a lot better.”</p><span>Aditi Sharma · Founder, Luma Home</span></article>
+    </div>
+  </noscript>
+</section>
+
+<!-- ============ DELIVERABLES ============ -->
+<section class="s" id="receive" style="padding-top:40px">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="mono">06 — Deliverables · three parts, one outcome</span>
+      <div class="nx rv"><h3>What you get.</h3></div>
+    </div>
+    <div class="parts">
+      <div class="part rv"><span class="mono">Part A</span><h3>Revenue diagnostic</h3>
+        <ul><li>Full-site Website Revenue Diagnostic</li><li>Website Health Profile</li><li>25 highest-priority leaks, ranked</li><li>Root-cause analysis</li><li>Revenue Opportunity Map</li><li>Prioritised roadmap</li></ul></div>
+      <div class="part rv"><span class="mono">Part B</span><h3>30-day sprint</h3>
+        <ul><li>Agreed fixes implemented by our team</li><li>Every fix scoped and approved first</li><li>Shared progress register</li><li>Complex items flagged, never dropped</li></ul></div>
+      <div class="part rv"><span class="mono">Part C</span><h3>Validation &amp; report</h3>
+        <ul><li>Completed fixes register</li><li>Before-and-after assessment</li><li>Technical QA report</li><li>Updated Health Profile</li><li>Roadmap for what's next</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRICING ============ -->
+<section class="s" id="pricing">
+  <div class="wrap">
+    <div class="s-head">
+      <span class="mono">Investment · one programme, one price</span>
+      <h2 class="rv">One price.<br>Everything in.</h2>
+    </div>
+    <div class="price">
+      <div class="l rv">
+        <span class="mono" data-market-label>Programme fee · India</span>
+        <div class="price-display" id="featuredPrice">
+          <div class="amt g" data-price>₹49,999</div>
+          <div class="price-was"><s data-price-was>₹2,18,000</s><span class="offer" data-price-offer>(77% off)</span></div>
+        </div>
+        <span class="mono" data-tax>+ GST as applicable</span>
+        <p style="color:var(--dim);max-width:44ch">Diagnostic, 30-day implementation sprint and final validation. Full payment reserves your cohort slot.</p>
+        <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><a class="btn big mag" href="#apply">Reserve a slot <span class="ar">→</span></a></div>
+        <button class="swap" type="button" id="swap">Not in India? See international pricing</button>
+      </div>
+      <div class="r rv">
+        <div><span class="mono">Included</span>
+          <ul class="yes" style="margin-top:12px"><li>One website on a supported platform</li><li>Diagnostic across all six dimensions</li><li>Implementation of the agreed priority fixes</li><li>QA, before-and-after report and 2027 roadmap</li></ul></div>
+        <div><span class="mono">Quoted separately</span>
+          <ul class="no" style="margin-top:12px"><li>Third-party apps and subscriptions</li><li>Substantial new functionality</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="s" id="faq">
+  <div class="wrap">
+    <div class="s-head"><span class="mono">Questions · before you apply</span><h2 class="rv">Asked &amp;<br>answered.</h2></div>
+    <div class="faq">
+      <details><summary><span class="mono">Q/01</span><h3>What does the programme include?</h3><span class="pm"></span></summary><div class="a">A full Website Revenue Diagnostic across six dimensions, a ranked list of your 25 highest-priority leaks with a roadmap, a 30-day sprint where our team implements the agreed fixes, and a final report with before-and-after measurements.</div></details>
+      <details><summary><span class="mono">Q/02</span><h3>Is development included?</h3><span class="pm"></span></summary><div class="a">Yes. We implement the agreed fixes: UX and frontend changes, mobile improvements, page optimisation, speed, technical SEO and analytics corrections. Migrations, extensive backend work and large new features are quoted separately.</div></details>
+      <details><summary><span class="mono">Q/03</span><h3>Which platforms do you support?</h3><span class="pm"></span></summary><div class="a">Shopify, WordPress and WooCommerce, and standard custom-built frontends. On another platform? Tell us in your application and we'll confirm fit before you pay.</div></details>
+      <details><summary><span class="mono">Q/04</span><h3>How many fixes will you implement?</h3><span class="pm"></span></summary><div class="a">We rank 25 priority leaks. Each one is scoped and agreed with you, then implemented during the sprint. If a complex item can't be finished in 30 days, we tell you upfront and schedule it separately. Nothing is dropped silently.</div></details>
+      <details><summary><span class="mono">Q/05</span><h3>What access do you need?</h3><span class="pm"></span></summary><div class="a">Admin or collaborator access to your website platform, plus read access to your analytics and Google Search Console where available. You'll get an onboarding checklist once your slot is confirmed.</div></details>
+      <details><summary><span class="mono">Q/06</span><h3>Is revenue growth guaranteed?</h3><span class="pm"></span></summary><div class="a">No. Revenue depends on factors beyond your website, such as product, pricing, traffic and seasonality. We guarantee the work: a rigorous diagnostic, the agreed fixes implemented, and honest before-and-after measurement.</div></details>
+      <details><summary><span class="mono">Q/07</span><h3>What happens after 30 days?</h3><span class="pm"></span></summary><div class="a">You get the final report, an updated Health Profile and a roadmap for the remaining opportunities. Carry it out in-house or keep working with us. There's no obligation.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ APPLY ============ -->
+<section class="apply" id="apply">
+  <div class="wrap">
+    <span class="mono"><span class="sq live"></span>Extended · applications close 10 December</span>
+    <h2 style="margin-top:24px" class="rv">Enter 2027<br><span class="g">ready.</span></h2>
+    <div class="capacity-notice apply-capacity" aria-label="Programme capacity">
+      <span class="mono">10 slots only</span>
+      <strong>7 of 10 open</strong>
+      <span class="mono">30-day sprint · Dec 11 – Jan 9</span>
+    </div>
+    <div class="clock" aria-label="Time left to apply">
+      <div><b data-cd="d">0</b><span class="mono">Days</span></div>
+      <div><b data-cd="h">00</b><span class="mono">Hours</span></div>
+      <div><b data-cd="m">00</b><span class="mono">Minutes</span></div>
+      <div><b data-cd="s">00</b><span class="mono">Seconds</span></div>
+    </div>
+    <div class="ap-grid">
+      <div class="copy">
+        <p style="color:var(--fg);font-size:1.25rem;line-height:1.35">Apply in two minutes. We reply within one working day and only accept businesses we're confident we can help.</p>
+        <p>Programme fee <b style="color:var(--fg)" data-price>₹49,999</b> <span data-tax>+ GST as applicable</span>. Your slot is confirmed once full payment is received.</p>
+      </div>
+      <form id="applyForm" novalidate>
+        <div class="f"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="f"><label for="f-email">Work email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="f"><label for="f-company">Company</label><input id="f-company" name="company" autocomplete="organization" required></div>
+        <div class="f"><label for="f-url">Website</label><input id="f-url" name="website" type="url" placeholder="example.com" required></div>
+        <div class="f"><label for="f-platform">Platform</label><select id="f-platform" name="platform"><option>Shopify</option><option>WordPress / WooCommerce</option><option>Custom build</option><option>Other / not sure</option></select></div>
+        <div class="f"><label for="f-phone">Phone / WhatsApp</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
+        <div class="f"><label for="f-traffic">Monthly visitors</label><select id="f-traffic" name="traffic"><option value="">Not sure</option><option>Under 10k</option><option>10k – 50k</option><option>50k – 250k</option><option>250k+</option></select></div>
+        <div class="f"><label for="f-referral">Referral <span aria-hidden="true">(optional)</span></label><input id="f-referral" name="referral" autocomplete="off" placeholder="Who referred you?"></div>
+        <div class="hp" aria-hidden="true"><label for="f-hp">Leave this empty</label><input id="f-hp" name="company_website" tabindex="-1" autocomplete="off"></div>
+        <div class="f full"><label for="f-goal">What should your website do better in 2027?</label><textarea id="f-goal" name="goal" rows="2"></textarea></div>
+        <input type="hidden" name="market" id="f-market" value="India">
+        <div class="fe"><span class="mono" id="formMsg" role="status">Reply within one working day</span><button class="btn big mag" type="submit">Submit application <span class="ar">→</span></button></div>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="mono">© 2026 TSM Nexus · Innovate . Optimize . Scale</span>
+    <span class="mono"><span class="sq live"></span>Cohorts: <b>open</b></span>
+    <nav class="mono"><a href="#proof">Results</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="#top">Back to top ↑</a></nav>
+  </div>
+</footer>
+</body>
+</html>

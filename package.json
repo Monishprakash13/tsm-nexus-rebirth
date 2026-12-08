@@ -1,0 +1,19 @@
+{
+  "name": "tsm-nexus-rebirth",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TSM Nexus 2027 Website Rebirth Programme: landing page, application API and admin dashboard.",
+  "type": "module",
+  "main": "server/index.js",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node --watch --env-file-if-exists=.env --disable-warning=ExperimentalWarning server/index.js",
+    "start": "node --env-file-if-exists=.env --disable-warning=ExperimentalWarning server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

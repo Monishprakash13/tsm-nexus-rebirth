@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#12D2FF"/><stop offset=".3" stop-color="#4E9BF0"/><stop offset=".65" stop-color="#8A6BE8"/><stop offset="1" stop-color="#B93BE0"/></linearGradient>
+    <radialGradient id="glow" cx=".8" cy=".1" r=".7"><stop offset="0" stop-color="#5533FF" stop-opacity=".45"/><stop offset="1" stop-color="#030409" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#030409"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+  <text x="70" y="110" fill="#8E93AA" font-family="monospace" font-size="22" letter-spacing="4">TSM NEXUS / 2027 WEBSITE REBIRTH</text>
+  <text x="66" y="330" fill="#F2F3F8" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="118">YOUR WEBSITE.</text>
+  <text x="66" y="450" fill="url(#g)" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="118">REBORN.</text>
+  <text x="70" y="560" fill="#8E93AA" font-family="monospace" font-size="22" letter-spacing="3">30 BUSINESSES · 25 FIXES · 30 DAYS · APPLY BY NOV 29</text>
+</svg>
